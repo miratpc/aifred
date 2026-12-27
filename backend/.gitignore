@@ -1,0 +1,9 @@
+*.pyc
+__pycache__/
+
+# nix file
+result
+.direnv/
+
+# data folder
+data/

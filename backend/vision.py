@@ -38,7 +38,7 @@ def _load_model():
             self.final = nn.Sequential(
                 nn.Linear(513, 128),
                 nn.ReLU(),
-                nn.Dropout(p=0.3),
+                nn.Dropout(p=0.2),
                 nn.Linear(128, 3),
             )
 

@@ -2,26 +2,26 @@ import pandas as pd
 import numpy as np
 import random
 
-# Veri oluşturma için bazı referans değerler
+# Reference values for generating the data
 np.random.seed(42)
 
-# Hasta sayısı
+# Number of patients
 num_patients = 20000
 
-# Hasta ID'leri
+# Patient IDs
 patient_ids = [f"P{str(i).zfill(4)}" for i in range(1, num_patients + 1)]
 
-# Yaş dağılımı (18-70 yaş arası)
+# Age distribution (ages 18-70)
 ages = np.random.randint(18, 70, size=num_patients)
 
-# Cinsiyet dağılımı
+# Gender distribution
 genders = np.random.choice(["Male", "Female"], size=num_patients)
 
-# Boy ve kilo değerleri (ortalama değerlerle uyumlu olacak şekilde)
+# Height and weight values (consistent with average values)
 heights = np.random.normal(loc=170, scale=10, size=num_patients).astype(int)
 weights = np.random.normal(loc=75, scale=25, size=num_patients).astype(int)
 
-# BMI hesaplama
+# Calculate BMI
 bmis = (weights / ((heights / 100) ** 2)).round(1)
 
 def assign_disease(age, bmi):
@@ -43,7 +43,7 @@ def assign_disease(age, bmi):
 
 disease_types = [assign_disease(ages[i], bmis[i]) for i in range(num_patients)]
 
-# Şiddet seviyesi
+# Severity level
 def assign_severity(disease):
     if disease == "Obesity":
         return np.random.choice(["Mild", "Moderate"], p=[0.6, 0.4])
@@ -57,7 +57,7 @@ def assign_severity(disease):
 severity_levels = [assign_severity(d) for d in disease_types]
 
 
-# Fiziksel aktivite seviyesi
+# Physical activity level
 def assign_activity_level(bmi):
     if bmi >= 30:
         return np.random.choice(["Low", "Moderate"], p=[0.7, 0.3])
@@ -69,10 +69,10 @@ def assign_activity_level(bmi):
 physical_activity_levels = [assign_activity_level(bmi) for bmi in bmis]
 
 
-# Günlük kalori alımını BMI ve fiziksel aktivite seviyesine göre hesaplama
+# Calculate daily calorie intake from BMI and physical activity level
 def get_caloric_intake(bmi, pal):
     if bmi < 18.5:
-        # Zayıf
+        # Underweight
         if pal == "Low":
             return np.random.randint(1800, 2000)
         elif pal == "Moderate":
@@ -88,7 +88,7 @@ def get_caloric_intake(bmi, pal):
         else:
             return np.random.randint(2500, 2800)
     elif 25 <= bmi < 30:
-        # Fazla kilolu
+        # Overweight
         if pal == "Low":
             return np.random.randint(1600, 1900)
         elif pal == "Moderate":
@@ -96,7 +96,7 @@ def get_caloric_intake(bmi, pal):
         else:
             return np.random.randint(2000, 2300)
     else:
-        # Obez
+        # Obese
         if pal == "Low":
             return np.random.randint(1400, 1700)
         elif pal == "Moderate":
@@ -104,13 +104,13 @@ def get_caloric_intake(bmi, pal):
         else:
             return np.random.randint(1800, 2100)
 
-# Yeni kalori verisi oluşturuluyor
+# Generate the new calorie data
 daily_caloric_intake = [
     get_caloric_intake(bmis[i], physical_activity_levels[i]) for i in range(num_patients)
 ]
 
 
-# Hastalık türüne göre her öğün için 3-4 farklı yemek çeşidi (Snack eklenmiş)
+# 3-4 different dishes per meal for each disease type (snack included)
 meal_options = {
     "Hypertension": {
         "Breakfast": [
@@ -244,7 +244,7 @@ meal_options = {
     }
 }
 
-# Yeni diyet listesi oluşturma
+# Create the new diet list
 diet_recommendations = []
 for i in range(num_patients):
     disease = disease_types[i]
@@ -254,7 +254,7 @@ for i in range(num_patients):
     diet_plan += f"- Dinner: {random.choice(meal_options[disease]['Dinner'])}\n"
     diet_recommendations.append(diet_plan)
 
-# DataFrame oluşturma
+# Create the DataFrame
 df_large = pd.DataFrame({
     "PatientID": patient_ids,
     "Age": ages,
@@ -269,6 +269,6 @@ df_large = pd.DataFrame({
     "DietRecommendations": diet_recommendations
 })
 
-# Dosya kaydetme
+# Save the file
 file_path_snack = "patient_health_dataset_2000_snack.csv"
 df_large.to_csv(file_path_snack, index=False)

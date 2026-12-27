@@ -38,36 +38,36 @@ class StatsPage extends StatelessWidget {
     await showPhotoAnalysis(context, userId, pickedFile.path);
   }
 
-  Widget _Weight() {
+  Widget _buildWeight() {
     return _buildStatSection('Weight', 'Weight chart (time/weight) goes here');
   }
 
   // Kcal Intake Section
-  Widget _KcalIntake() {
+  Widget _buildKcalIntake() {
     return _buildStatSection(
         'Kcal Intake', 'Kcal intake data (box chart day/kcal) goes here');
   }
 
   // Exercise Time Section
-  Widget _ExerciseTime() {
+  Widget _buildExerciseTime() {
     return _buildStatSection(
         'Exercise Time', 'Exercise data (time/day chart) goes here');
   }
 
   // Calories Burned Section
-  Widget _CaloriesBurned() {
+  Widget _buildCaloriesBurned() {
     return _buildStatSection('Calories Burned',
         'Calories burned data (box chart day/calories) goes here');
   }
 
   // Step Count Section
-  Widget _StepCount() {
+  Widget _buildStepCount() {
     return _buildStatSection(
         'Step Count', 'Step count data (steps/day) goes here');
   }
 
   // Sleep Time Section
-  Widget _SleepTime() {
+  Widget _buildSleepTime() {
     return _buildStatSection(
         'Sleep Time', 'Sleep duration data (hours/night) goes here');
   }
@@ -127,17 +127,17 @@ class StatsPage extends StatelessWidget {
               const SizedBox(height: 40),
 
               // Stats Sections
-              _Weight(),
+              _buildWeight(),
               const SizedBox(height: 30),
-              _KcalIntake(),
+              _buildKcalIntake(),
               const SizedBox(height: 30),
-              _ExerciseTime(),
+              _buildExerciseTime(),
               const SizedBox(height: 30),
-              _CaloriesBurned(),
+              _buildCaloriesBurned(),
               const SizedBox(height: 30),
-              _StepCount(),
+              _buildStepCount(),
               const SizedBox(height: 30),
-              _SleepTime(),
+              _buildSleepTime(),
             ],
           ),
         ),

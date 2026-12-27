@@ -138,8 +138,8 @@ class _HomePageState extends State<HomePage> {
                 },
               );
             },
-            child: const Icon(Icons.image),
             tooltip: 'Upload Image',
+            child: const Icon(Icons.image),
           ),
           const SizedBox(height: 12),
           FloatingActionButton(
@@ -225,6 +225,7 @@ class _HomePageState extends State<HomePage> {
                             enteredValue,
                           );
                           fetchMetrics();
+                          if (!context.mounted) return;
                           Navigator.of(context).pop();
                         },
                         child: const Text("Add"),

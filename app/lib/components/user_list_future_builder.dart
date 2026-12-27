@@ -47,6 +47,7 @@ class _UserCardListState extends State<UserCardList> {
   void _followUser(int userId) async {
     final success =
         await ApiService.followUser(ApiService.currentUserId!, userId);
+    if (!mounted) return;
     if (success) {
       setState(() {
         _refreshData(); // refetch to refresh follow status

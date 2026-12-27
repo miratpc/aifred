@@ -77,10 +77,9 @@ class _ProfilePageState extends State<ProfilePage> {
           children: [
             Row(
               children: [
-                Text(
-                  // emoji,
+                const Text(
                   "📈",
-                  style: const TextStyle(fontSize: 24),
+                  style: TextStyle(fontSize: 24),
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -246,6 +245,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     ApiService.currentUserId!, widget.userId)
                                 : await ApiService.followUser(
                                     ApiService.currentUserId!, widget.userId);
+                            if (!context.mounted) return;
 
                             if (success) {
                               setState(() {

@@ -39,6 +39,7 @@ class LoginPageState extends State<LoginPage> {
     setState(() => isLoading = true);
     final token = await ApiService.loginUser(
         emailController.text, passwordController.text);
+    if (!mounted) return;
     setState(() => isLoading = false);
 
     if (token != null) {
@@ -46,6 +47,7 @@ class LoginPageState extends State<LoginPage> {
 
       // Decode the token or call /me to get userId
       final userId = await ApiService.getUserIdFromToken(token);
+      if (!mounted) return;
       if (userId == null) {
         _showLoginResult(context, "Failed to retrieve user ID.");
         return;
@@ -86,7 +88,7 @@ class LoginPageState extends State<LoginPage> {
                     controller: emailController,
                     label: "Email",
                   ),
-                  CustomTextField(
+                  CustomPasswordField(
                     controller: passwordController,
                     label: "Password",
                   ),

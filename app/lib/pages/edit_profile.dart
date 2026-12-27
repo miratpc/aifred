@@ -53,8 +53,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
       try {
         await ApiService.updateUser(widget.userId, updatedData);
+        if (!mounted) return;
         Navigator.pop(context, true); // return true so profile page can refresh
       } catch (e) {
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Failed to update: $e')),
         );

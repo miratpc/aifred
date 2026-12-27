@@ -22,7 +22,7 @@ class ChatPage extends StatefulWidget {
   const ChatPage({super.key, required this.userId});
 
   @override
-  _ChatPageState createState() => _ChatPageState();
+  State<ChatPage> createState() => _ChatPageState();
 }
 
 class _ChatPageState extends State<ChatPage> {
@@ -64,7 +64,7 @@ class _ChatPageState extends State<ChatPage> {
                     setState(() {
                       chats = ApiService.getChats(widget.userId);
                     });
-                    Navigator.pop(context);
+                    if (context.mounted) Navigator.pop(context);
                   });
                 }
               },

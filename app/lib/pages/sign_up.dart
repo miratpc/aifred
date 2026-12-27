@@ -266,6 +266,7 @@ class SignUpPageState extends State<SignUpPage> {
                     height: heightCm,
                   );
 
+                  if (!context.mounted) return;
                   // Show the result (either success or failure message)
                   if (responseMessage == 'Account created successfully!') {
                     _showSignUpResult(context, responseMessage, success: true);

@@ -116,7 +116,6 @@ class _MessagesPageState extends State<MessagesPage> {
                     if (text.isNotEmpty) {
                       sendMessage(text);
                     }
-                    ;
                   },
                 )),
                 IconButton(

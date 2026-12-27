@@ -7,7 +7,7 @@ class StatsPage extends StatelessWidget {
 
   const StatsPage({super.key, required this.userId});
 
-  // Upload image bölümü
+  // Upload image section
   Widget _buildUploadImageSection() {
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -18,7 +18,7 @@ class StatsPage extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Builder(
-          // <--- burada context tanımlanır
+          // <--- context is defined here
           builder: (context) => ElevatedButton(
             onPressed: () => uploadAndPredict(context),
             child: const Text("Upload Photo"),
